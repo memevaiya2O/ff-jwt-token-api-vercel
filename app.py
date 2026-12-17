@@ -2,6 +2,11 @@ import base64
 import json
 import re
 import time
+import random
+import string
+import hmac
+import hashlib
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlencode
 
@@ -242,9 +247,8 @@ class FFJwtService:
                             "telegram": "https://t.me/TribhujBhai",
                             "uid": real_uid if real_uid else str(uid),
                             "region": reg,
-                            "version": f"{app_ver} ({ob_ver})",
+                            "version": "OB56",
                             "access_token": access_token,
-                            "open_id": open_id,
                             "jwt_token": jwt_token,
                         }
                 except Exception as err:
